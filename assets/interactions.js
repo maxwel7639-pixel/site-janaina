@@ -278,7 +278,7 @@
       ticking = false;
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       if (y > window.innerHeight * 1.3) return; // só perto do hero
-      if (rings) rings.style.transform = 'translate3d(0,' + (y * 0.12).toFixed(1) + 'px,0)';
+      if (rings) rings.style.transform = 'translate3d(14px,' + (-14 + y * 0.12).toFixed(1) + 'px,0)';
       if (blobTop) blobTop.style.transform = 'translate3d(0,' + (y * 0.06).toFixed(1) + 'px,0)';
       if (blobBottom) blobBottom.style.transform = 'translate3d(0,' + (y * -0.05).toFixed(1) + 'px,0)';
     }

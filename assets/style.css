@@ -208,24 +208,29 @@ img { max-width: 100%; display: block; }
   min-height: 380px;
 }
 
+/* contorno de arco sutil atrás da foto (eco discreto, deslocado p/ o canto) */
 .hero__rings {
   position: absolute;
+  inset: 0;
+  margin: auto;                 /* centraliza exatamente sobre a foto */
   z-index: 0;
   pointer-events: none;
-  width: min(118%, 560px);
-  height: min(118%, 560px);
-  opacity: 0.55;
+  width: min(78%, 400px);
+  aspect-ratio: 4 / 5;
+  border: 1.6px solid rgba(176, 134, 106, 0.5);
+  border-radius: clamp(120px, 30vw, 200px) clamp(120px, 30vw, 200px) 0 0;
+  transform: translate3d(14px, -14px, 0); /* o parallax (JS) recompõe este offset */
+  opacity: 0.7;
 }
 
 .hero__photo {
   position: relative;
   z-index: 1;
   width: min(78%, 400px);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(120px, 30vw, 200px) clamp(120px, 30vw, 200px) 0 0;
   overflow: hidden;
-  box-shadow: 0 20px 46px rgba(74, 55, 40, 0.22);
-  border: 6px solid #FBF6EE;
+  box-shadow: 0 22px 48px rgba(74, 55, 40, 0.24);
 }
 
 .hero__photo img {
