@@ -559,3 +559,74 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
   animation: floatPulse 2.6s ease-in-out infinite;
 }
+
+/* =====================================================================
+   INTERATIVIDADE (progressive enhancement)
+   ===================================================================== */
+
+/* ---------- reveal on scroll ---------- */
+.reveal { transition: opacity .7s ease-out, transform .7s ease-out; }
+.js .reveal { opacity: 0; transform: translateY(26px); will-change: opacity, transform; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- marquee (faixa arrastável / carrossel infinito) ---------- */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;               /* deixa o scroll vertical da página livre */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.marquee.is-ready { cursor: grab; }
+.marquee.is-dragging { cursor: grabbing; }
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee.is-ready .marquee__track {
+  animation: marqueeScroll var(--marquee-duration, 38s) linear infinite;
+}
+.marquee.is-ready .marquee__track.marquee__track--drag { animation: none; }
+
+@keyframes marqueeScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--marquee-shift, -50%), 0, 0); }
+}
+
+/* faixa de estatísticas em loop */
+.stats__track {
+  gap: clamp(46px, 8vw, 92px);
+  align-items: center;
+  padding-inline: clamp(24px, 5vw, 60px);
+}
+.stats__item {
+  flex: 0 0 auto;
+  text-align: center;
+  min-width: 140px;
+}
+
+/* depoimentos em carrossel horizontal */
+.testimonials__track {
+  gap: 20px;
+  padding: 6px clamp(20px, 4vw, 40px);
+  align-items: stretch;
+}
+.testimonials__track .testimonial-card {
+  flex: 0 0 clamp(280px, 82vw, 360px);
+}
+
+/* ---------- tilt 3D nos cards de serviço ---------- */
+.service-card { transition: transform .4s ease-out, box-shadow .4s ease-out; transform-style: preserve-3d; }
+.service-card.is-tilting { transition: transform .08s linear; }
+
+/* respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+  .marquee.is-ready .marquee__track { animation: none; }
+  .service-card { transition: none; }
+  .whatsapp-fab { animation: none; }
+}
